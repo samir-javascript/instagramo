@@ -17,7 +17,13 @@ export async function signInWithCredentials(
         success: true,
         data: JSON.parse(JSON.stringify(user))
      }
-  } catch (error) {
-     console.log(error)
-  }
+  } 
+  catch (error: unknown) {
+  console.log("AUTH ERROR:", error);
+
+  return {
+    success: false,
+    error: error instanceof Error ? error.message : "Something went wrong",
+  };
+}
 }
